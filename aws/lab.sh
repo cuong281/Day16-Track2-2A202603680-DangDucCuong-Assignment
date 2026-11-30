@@ -2,6 +2,13 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+# Git Bash on Windows: aws.exe needs C:/... paths, not /c/...
+if command -v cygpath >/dev/null 2>&1; then
+  root=$(cygpath -m "$root")
+  TMPDIR=$(cygpath -m "${TMPDIR:-/tmp}"); export TMPDIR
+  # Stop Git Bash rewriting args like /day16/... or /ecs/... into C:/Program Files/Git/...
+  export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+fi
 # shellcheck source=scripts/lab_state.sh
 source "$root/scripts/lab_state.sh"
 export AWS_PAGER=''
