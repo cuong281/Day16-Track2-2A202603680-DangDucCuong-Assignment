@@ -20,11 +20,7 @@ Deployed v1 (sha256:1cd655a12155c7f80311e845569948aaccad12f8515281d8ebbd289859b5
 
 Dịch vụ chạy trên ECS Fargate: cluster `day16-2a202603680` có 1 service, 1 task running và 0 EC2 instance.
 
-![ECS cluster](ecs-cluster.png)
-
 Image `v1` trên ECR có digest trùng với dòng `Deployed`. Mục "Last pulled at" cho thấy ECS đã kéo đúng image này về chạy.
-
-![ECR image](ecr-image.png)
 
 Lệnh kiểm chứng: `./aws/lab.sh verify`. Lệnh này gọi `/healthz`, `/version` và `/chat`. Phần `reply` dưới đây được rút gọn.
 
